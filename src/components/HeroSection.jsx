@@ -5,8 +5,8 @@ import HeroWave from './HeroWave';
 const HeroSection = () => {
   const navigate = useNavigate();
 
-  const line1 = ['Next-Generation'];
-  const line2 = ['Chemical', 'Synthesis'];
+  const line1 = ['Precision Chemicals'];
+  const line2 = ['Built for', 'Tomorrow'];
 
   const titleVariants = {
     hidden: {},
@@ -42,11 +42,19 @@ const HeroSection = () => {
     <div className="hero-section">
       <img
         className="hero-background-image"
-        src="https://i.pinimg.com/1200x/dc/04/17/dc0417195558f64db37b3e41274b2503.jpg"
+        src="/hero.webp"
         alt=""
         aria-hidden="true"
       />
       <div className="hero-content container">
+        <motion.div
+          className="hero-kicker"
+          initial={{ opacity: 0, x: -18 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.6, delay: 0.15 }}
+        >
+          Welcome to Milan Chemicals
+        </motion.div>
         <motion.h1
           className="hero-title"
           variants={titleVariants}
@@ -83,12 +91,13 @@ const HeroSection = () => {
           initial="hidden"
           animate="visible"
         >
-          Pioneering sustainable, high-purity chemical compounds for global
+          Advanced specialty chemicals and pharmaceutical intermediates,
           <br />
-          industrial, pharmaceutical, and agricultural applications.
+          manufactured with uncompromising quality and consistency.
         </motion.p>
 
         <motion.div
+          className="hero-actions"
           variants={{
             hidden: { opacity: 0, y: 18, scale: 0.98 },
             visible: {

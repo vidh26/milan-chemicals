@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { PageTransition } from '../components/PageTransition';
 import HeroWave from '../components/HeroWave';
 import Reveal from '../components/Reveal';
@@ -101,21 +101,7 @@ const differentiators = [
     icon: (
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path
-          d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2m16-10a4 4 0 100-8 4 4 0 000 8z"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M23 21v-2a4 4 0 00-3-3.87"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M16 3.13a4 4 0 010 7.75"
+          d="m8 4 3-3 6 6-3 3-6-6zM11 10l5 5m-2-2a5 5 0 006 7m-2 0v2H7m-3 0h16M8 17h7"
           stroke="currentColor"
           strokeWidth="2"
           strokeLinecap="round"
@@ -205,22 +191,44 @@ const differentiators = [
 ];
 
 const AboutPage = () => {
+  const shouldReduceMotion = useReducedMotion();
   const cardVariants = {
-    hidden: { opacity: 0, y: 30 },
+    hidden: (idx) =>
+      shouldReduceMotion
+        ? { opacity: 0 }
+        : {
+            opacity: 0,
+            x: idx % 3 === 1 ? 14 : idx % 3 === 2 ? -14 : 0,
+            y: idx % 3 === 0 ? 26 : 16,
+            rotate: idx % 2 === 0 ? -0.45 : 0.45,
+            scale: 0.98,
+          },
     visible: (idx) => ({
       opacity: 1,
+      x: 0,
       y: 0,
-      transition: { delay: idx * 0.1, duration: 0.65, ease: [0.16, 1, 0.3, 1] },
+      rotate: 0,
+      scale: 1,
+      transition: {
+        delay: shouldReduceMotion ? 0 : idx * 0.1,
+        duration: shouldReduceMotion ? 0.15 : 0.65,
+        ease: [0.16, 1, 0.3, 1],
+      },
     }),
   };
+
+  const cardHoverVariants = [
+    { y: -5, rotate: -0.25, transition: { duration: 0.3 } },
+    { y: -4, scale: 1.015, transition: { duration: 0.3 } },
+    { y: -5, rotate: 0.25, transition: { duration: 0.3 } },
+    { y: -4, scale: 1.02, transition: { duration: 0.3 } },
+  ];
 
   return (
     <PageTransition>
       <div className="page-about">
         <section className="about-hero">
-          <div className="about-hero-bg">
-            <img src="/about_hero.webp" alt="Laboratory" className="about-hero-bg-img" />
-          </div>
+          <div className="about-hero-bg" />
           <div className="about-hero-overlay" />
           <div className="about-hero-content container">
             <motion.h1
@@ -274,7 +282,11 @@ const AboutPage = () => {
                   initial="hidden"
                   whileInView="visible"
                   viewport={{ once: true }}
-                  whileHover={{ y: -4, transition: { duration: 0.3 } }}
+                  whileHover={
+                    shouldReduceMotion
+                      ? undefined
+                      : cardHoverVariants[idx % cardHoverVariants.length]
+                  }
                 >
                   <h3>{item.title}</h3>
                   <p>{item.desc}</p>
@@ -314,7 +326,11 @@ const AboutPage = () => {
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true }}
-                    whileHover={{ y: -4, transition: { duration: 0.3 } }}
+                    whileHover={
+                      shouldReduceMotion
+                        ? undefined
+                        : cardHoverVariants[idx % cardHoverVariants.length]
+                    }
                   >
                     <div className="mv-icon">{item.icon}</div>
                     <h3 className="mv-title">{item.title}</h3>
@@ -347,7 +363,11 @@ const AboutPage = () => {
                   initial="hidden"
                   whileInView="visible"
                   viewport={{ once: true }}
-                  whileHover={{ y: -4, transition: { duration: 0.3 } }}
+                  whileHover={
+                    shouldReduceMotion
+                      ? undefined
+                      : cardHoverVariants[idx % cardHoverVariants.length]
+                  }
                 >
                   <div className="diff-icon">{item.icon}</div>
                   <h4>{item.title}</h4>

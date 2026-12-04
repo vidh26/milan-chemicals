@@ -68,8 +68,8 @@ const BottomCta = () => {
           transition={{ delay: 0.3, duration: 0.6 }}
         >
           <img
-            src="/HN9NMX83idpiUPTgnlUTD9oM69k.png"
-            alt="Lab Work"
+            src="/bcta-chemical-icon.png"
+            alt="White chemical drum icon"
             className="bcta-img-1"
           />
         </motion.div>

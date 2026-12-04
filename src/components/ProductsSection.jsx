@@ -1,9 +1,10 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { products } from '../data/products';
 
 const ProductsSection = ({ compact = true }) => {
+  const shouldReduceMotion = useReducedMotion();
   const displayedProducts = compact ? products.slice(0, 3) : products;
   const [rfqOpen, setRfqOpen] = useState(false);
   const [rfqProduct, setRfqProduct] = useState(products[0]?.id ?? '');
@@ -65,17 +66,31 @@ const ProductsSection = ({ compact = true }) => {
   const gridVariants = {
     hidden: {},
     visible: {
-      transition: { staggerChildren: 0.08 },
+      transition: { staggerChildren: shouldReduceMotion ? 0 : 0.08 },
     },
   };
 
   const cardVariants = {
-    hidden: { opacity: 0, y: 24, scale: 0.98 },
+    hidden: (index) =>
+      shouldReduceMotion
+        ? { opacity: 0 }
+        : {
+            opacity: 0,
+            x: index % 3 === 1 ? 18 : index % 3 === 2 ? -18 : 0,
+            y: index % 3 === 0 ? 28 : 14,
+            rotate: index % 2 === 0 ? -0.5 : 0.5,
+            scale: 0.97,
+          },
     visible: {
       opacity: 1,
+      x: 0,
       y: 0,
+      rotate: 0,
       scale: 1,
-      transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] },
+      transition: {
+        duration: shouldReduceMotion ? 0.15 : 0.7,
+        ease: [0.16, 1, 0.3, 1],
+      },
     },
   };
 
@@ -121,8 +136,12 @@ const ProductsSection = ({ compact = true }) => {
         whileInView="visible"
         viewport={{ once: true, margin: '-50px' }}
       >
-        {displayedProducts.map((product) => (
-          <motion.div key={product.cas + product.abbr} variants={cardVariants}>
+        {displayedProducts.map((product, index) => (
+          <motion.div
+            key={product.cas + product.abbr}
+            custom={index}
+            variants={cardVariants}
+          >
             <div className="product-card">
               <div className="product-card-glow" />
               <div className="product-image-container">
@@ -169,28 +188,38 @@ const ProductsSection = ({ compact = true }) => {
                   ))}
                 </div>
 
+                <div className="product-card-index" aria-hidden="true">
+                  <span className="product-card-number">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <span className="product-card-index-line" />
+                </div>
+
                 <div className="product-actions">
                   <Link
                     to={`/product/${product.id}`}
-                    className="btn-quote"
-                    style={{ textDecoration: 'none' }}
+                    className="product-detail-link"
                   >
-                    <span>Read More</span>
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <line x1="5" y1="12" x2="19" y2="12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                      <polyline points="12,5 19,12 12,19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
+                    <span>View Details</span>
+                    <span className="product-detail-arrow" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <line x1="5" y1="12" x2="19" y2="12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                        <polyline points="12,5 19,12 12,19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </span>
                   </Link>
-                  <button
-                    type="button"
-                    className="btn-quote"
-                    onClick={() => openRfq(product.id)}
-                  >
-                    <span>Request Quote</span>
-                  </button>
-                  {product.cas !== '—' && (
-                    <span className="product-cas">CAS: {product.cas}</span>
-                  )}
+                  <div className="product-actions-meta">
+                    <button
+                      type="button"
+                      className="btn-quote"
+                      onClick={() => openRfq(product.id)}
+                    >
+                      <span>Request Quote</span>
+                    </button>
+                    {product.cas !== '—' && (
+                      <span className="product-cas">CAS: {product.cas}</span>
+                    )}
+                  </div>
                 </div>
               </div>
             </div>

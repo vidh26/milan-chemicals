@@ -1,6 +1,8 @@
 import { useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 
 const ContactSection = () => {
+  const shouldReduceMotion = useReducedMotion();
   const [formData, setFormData] = useState({
     fullName: '',
     email: '',
@@ -39,7 +41,18 @@ const ContactSection = () => {
         <div className="contact-grid">
           <div className="contact-info-wrapper">
             <div className="contact-info-cards">
-              <div className="contact-info-card">
+              <motion.div
+                className="contact-info-card"
+                initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, x: -18 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: shouldReduceMotion ? 0.15 : 0.55 }}
+                whileHover={
+                  shouldReduceMotion
+                    ? undefined
+                    : { y: -4, transition: { duration: 0.25 } }
+                }
+              >
                 <div className="contact-icon-wrapper">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path
@@ -68,9 +81,23 @@ const ContactSection = () => {
                     PLOT NO. 4801/A/7, GIDC, ANKLESHWAR- 393002.
                   </p>
                 </div>
-              </div>
+              </motion.div>
 
-              <div className="contact-info-card">
+              <motion.div
+                className="contact-info-card"
+                initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{
+                  duration: shouldReduceMotion ? 0.15 : 0.55,
+                  delay: shouldReduceMotion ? 0 : 0.1,
+                }}
+                whileHover={
+                  shouldReduceMotion
+                    ? undefined
+                    : { scale: 1.015, transition: { duration: 0.25 } }
+                }
+              >
                 <div className="contact-icon-wrapper">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path
@@ -95,9 +122,23 @@ const ContactSection = () => {
                     <a href="mailto:milanchemicalsank@gmail.com">milanchemicalsank@gmail.com</a>
                   </p>
                 </div>
-              </div>
+              </motion.div>
 
-              <div className="contact-info-card">
+              <motion.div
+                className="contact-info-card"
+                initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, x: 18 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{
+                  duration: shouldReduceMotion ? 0.15 : 0.55,
+                  delay: shouldReduceMotion ? 0 : 0.2,
+                }}
+                whileHover={
+                  shouldReduceMotion
+                    ? undefined
+                    : { y: -4, rotate: 0.25, transition: { duration: 0.25 } }
+                }
+              >
                 <div className="contact-icon-wrapper">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path
@@ -115,7 +156,7 @@ const ContactSection = () => {
                     <a href="tel:+918141111421">+91 8141111421</a>
                   </p>
                 </div>
-              </div>
+              </motion.div>
             </div>
           </div>
 

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 
 const faqs = [
   {
@@ -31,6 +31,7 @@ const faqs = [
 
 const FaqSection = () => {
   const [openIndex, setOpenIndex] = useState(0);
+  const shouldReduceMotion = useReducedMotion();
 
   const toggleFaq = (idx) => {
     setOpenIndex(openIndex === idx ? null : idx);
@@ -61,10 +62,22 @@ const FaqSection = () => {
               <motion.article
                 key={idx}
                 className={`faq-card ${isOpen ? 'active' : ''}`}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={
+                  shouldReduceMotion
+                    ? { opacity: 0 }
+                    : {
+                        opacity: 0,
+                        x: idx % 2 === 0 ? -14 : 14,
+                        y: 10,
+                        scale: 0.99,
+                      }
+                }
+                whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
                 viewport={{ once: true }}
-                transition={{ delay: idx * 0.08, duration: 0.65 }}
+                transition={{
+                  delay: shouldReduceMotion ? 0 : idx * 0.08,
+                  duration: shouldReduceMotion ? 0.15 : 0.65,
+                }}
               >
                 <motion.div
                   className="faq-progress-border"

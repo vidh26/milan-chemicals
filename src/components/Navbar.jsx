@@ -124,7 +124,8 @@ const Navbar = () => {
     };
   }, [mobileMenuOpen]);
 
-  const navClass = `navbar ${navbarTransparent ? 'navbar-transparent' : 'navbar-scrolled'}`;
+  const isHomeHero = location.pathname === '/' && navbarTransparent;
+  const navClass = `navbar ${navbarTransparent ? 'navbar-transparent' : 'navbar-scrolled'}${isHomeHero ? ' navbar-home-hero' : ''}`;
 
   const handleNavClick = (event, item) => {
     setMobileMenuOpen(false);
@@ -206,7 +207,7 @@ const Navbar = () => {
           <div className="navbar-logo">
             <Link to="/" className="navbar-brand">
               <motion.img
-                src="/MILAN CHEM LOGO_PNG_W.png"
+                src={isHomeHero ? '/MILAN CHEM LOGO_PNG_W.png' : '/MILAN CHEM LOGO_PNG_BLUE.png'}
                 alt="Milan Chemicals Logo"
                 className="navbar-logo-img"
                 whileHover={{ scale: 1.05 }}

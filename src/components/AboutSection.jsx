@@ -51,18 +51,36 @@ const AboutSection = () => {
     <section className="about-section container" id="about" ref={sectionRef}>
       <div className="about-grid">
         <motion.div
-          className="about-image-wrapper"
+          className="about-visual-wrapper"
           initial={{ opacity: 0, x: -40 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, margin: '-50px' }}
           transition={{ duration: 0.7, ease: 'easeOut' }}
         >
-          <div className="about-image-decor" />
-          <img
-            src="/about-lab-technician.png"
-            alt="Milan Chemicals technician operating laboratory equipment"
-            className="about-img"
-          />
+          <div className="about-visual-panel">
+            <img
+              className="about-molecule-art"
+              src="https://cdn-icons-png.flaticon.com/128/9261/9261193.png"
+              srcSet="https://cdn-icons-png.flaticon.com/128/9261/9261193.png 128w, https://cdn-icons-png.flaticon.com/512/9261/9261193.png 512w"
+              sizes="(max-width: 600px) 90vw, 390px"
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+            />
+            <div className="about-visual-copy">
+              <span className="about-visual-kicker">MILAN CHEMICALS · EST. 1992</span>
+              <h3>Science behind every solution</h3>
+              <p>Specialty chemicals made with care, consistency, and expertise.</p>
+              <a
+                className="about-icon-attribution"
+                href="https://www.flaticon.com/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Icon by Flaticon
+              </a>
+            </div>
+          </div>
           <motion.div
             className="about-experience-badge"
             initial={{ scale: 0, opacity: 0 }}
