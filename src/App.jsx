@@ -3,7 +3,6 @@ import { AnimatePresence, MotionConfig } from 'framer-motion';
 import GlobalLoader from './components/GlobalLoader';
 import ScrollToTop from './components/ScrollToTop';
 import ScrollImageScale from './components/ScrollImageScale';
-import CustomCursor from './components/CustomCursor';
 import ImageLightbox from './components/ImageLightbox';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -36,7 +35,6 @@ function App() {
       <BrowserRouter>
         <GlobalLoader />
         <ScrollToTop />
-        <CustomCursor />
         <div className="app-container">
           <ScrollImageScale />
           <Navbar />
