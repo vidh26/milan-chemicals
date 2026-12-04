@@ -1,0 +1,10 @@
+{
+    "name": "milan-chemicals/website",
+    "description": "PHP backend for Milan Chemicals quote requests.",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "phpmailer/phpmailer": "^7.3",
+        "vlucas/phpdotenv": "^5.8"
+    }
+}

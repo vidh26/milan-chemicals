@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/fevicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>chemical_solution</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+    <script>
+      // Fallback for browsers that don't support CSS scroll-driven animations
+      if (!CSS.supports('(animation-timeline: view()) and (animation-range: entry)')) {
+        document.addEventListener('DOMContentLoaded', () => {
+          const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('js-animate-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.1 });
+
+          document.querySelectorAll('.animate-on-scroll, .animate-scale').forEach((el) => {
+            el.classList.add('js-animate-hidden');
+            observer.observe(el);
+          });
+        });
+      }
+    </script>
+  </body>
+</html>
