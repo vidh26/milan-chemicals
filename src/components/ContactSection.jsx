@@ -169,7 +169,7 @@ const ContactSection = () => {
                   name="fullName"
                   type="text"
                   className="form-control"
-                  placeholder="John Doe"
+                  placeholder="Akash Raval"
                   value={formData.fullName}
                   onChange={handleChange}
                   required
@@ -183,7 +183,7 @@ const ContactSection = () => {
                   name="email"
                   type="email"
                   className="form-control"
-                  placeholder="john@company.com"
+                  placeholder="akash.email.com"
                   value={formData.email}
                   onChange={handleChange}
                   required

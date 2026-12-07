@@ -1,14 +1,14 @@
 import { motion, useReducedMotion } from 'framer-motion';
 
 const partners = [
-  { name: 'Sun Pharma', image: '/client-logos/sun-pharma.png' },
-  { name: 'Zydus', image: '/client-logos/zydus.png' },
-  { name: 'Cadila Pharmaceuticals Limited', image: '/client-logos/cadila-pharmaceuticals.png' },
   {
-    name: 'Harihar Pharma Chem',
+    name: 'Harihar Pharma Pvt. Ltd.',
     image: '/client-logos/harihar-pharma-chem.png',
     cardClass: 'logo-item-harihar',
   },
+  { name: 'Zydus', image: '/client-logos/zydus.png' },
+  { name: 'Sun Pharma', image: '/client-logos/sun-pharma.png' },
+  { name: 'Cadila Pharmaceuticals Limited', image: '/client-logos/cadila-pharmaceuticals.png' },
 ];
 
 const cardHoverVariants = [
@@ -78,7 +78,6 @@ const LogosSection = () => {
           }}
         >
           <img src={partner.image} alt={`${partner.name} logo`} className="logo-image" />
-          <span className="logo-name">{partner.name}</span>
         </motion.div>
       ))}
     </motion.div>

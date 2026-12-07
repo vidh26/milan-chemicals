@@ -2,10 +2,10 @@ import { motion, useReducedMotion } from 'framer-motion';
 
 const partnerships = [
   {
-    title: 'Quality-first supply',
+    title: 'Flexible service',
     message:
-      'High-purity specialty chemicals, supported by careful quality checks and consistent batch standards.',
-    company: 'Sun Pharma',
+      'Attentive order support and dependable dispatch to meet changing specialty chemical requirements.',
+    company: 'Harihar Pharma Pvt. Ltd.',
   },
   {
     title: 'Responsive support',
@@ -14,16 +14,16 @@ const partnerships = [
     company: 'Zydus',
   },
   {
+    title: 'Quality-first supply',
+    message:
+      'High-purity specialty chemicals, supported by careful quality checks and consistent batch standards.',
+    company: 'Sun Pharma',
+  },
+  {
     title: 'Dependable planning',
     message:
       'Thoughtful supply planning and timely updates help keep product requirements moving smoothly.',
     company: 'Cadila Pharmaceuticals Limited',
-  },
-  {
-    title: 'Flexible service',
-    message:
-      'Attentive order support and dependable dispatch to meet changing specialty chemical requirements.',
-    company: 'Harihar Pharma Chem',
   },
 ];
 
