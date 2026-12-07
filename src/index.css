@@ -1300,6 +1300,18 @@ html {
   font-weight: 600;
 }
 
+.footer-credit-link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 250ms ease;
+}
+
+.footer-credit-link:hover,
+.footer-credit-link:focus-visible {
+  color: var(--color-primary-light);
+}
+
 .footer-back-to-top {
   display: inline-flex;
   align-items: center;

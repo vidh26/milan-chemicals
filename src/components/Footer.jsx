@@ -78,6 +78,15 @@ const Footer = () => {
           <p>
             <span className="copy-template">Milan Chemicals &copy; 2026</span>
             <span> | All Rights Reserved</span>
+            <span> | Developed by </span>
+            <a
+              className="footer-credit-link"
+              href="https://www.camel-communication.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Camel Communication
+            </a>
           </p>
           <button type="button" className="footer-back-to-top" onClick={scrollToTop}>
             Back to top
