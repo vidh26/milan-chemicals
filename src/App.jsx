@@ -1,12 +1,14 @@
+
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence, MotionConfig } from 'framer-motion';
+
 import GlobalLoader from './components/GlobalLoader';
 import ScrollToTop from './components/ScrollToTop';
 import ScrollImageScale from './components/ScrollImageScale';
-import ImageLightbox from './components/ImageLightbox';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import WhatsAppFloat from './components/WhatsAppFloat';
+
 import HomePage from './pages/HomePage';
 import ProductsPage from './pages/ProductsPage';
 import ProductDetailPage from './pages/ProductDetailPage';
@@ -35,6 +37,7 @@ function App() {
       <BrowserRouter>
         <GlobalLoader />
         <ScrollToTop />
+
         <div className="app-container">
           <ScrollImageScale />
           <Navbar />
@@ -42,7 +45,6 @@ function App() {
           <Footer />
           <WhatsAppFloat />
         </div>
-        <ImageLightbox />
       </BrowserRouter>
     </MotionConfig>
   );
