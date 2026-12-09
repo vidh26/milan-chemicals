@@ -30,7 +30,7 @@ const AboutSection = () => {
           }}
         >
           <img
-            src="public/Blue-Toned.png"
+            src="/Blue-Toned.png"
             alt="Milan Chemicals manufacturing facility"
             style={{
               display: 'block',
